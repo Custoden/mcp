@@ -14,6 +14,7 @@ It calls the free [Custoden API](https://docs.custoden.com). No account or API k
 |---|---|
 | `check_package` | Malware, install-time code, typosquatting, new or unpopular releases and known vulnerabilities for one npm or PyPI package |
 | `check_packages` | The same for up to 10 packages |
+| `scan_lockfile` | Known malware and vulnerabilities in every package of a lockfile, including transitive dependencies. Reads the file from a local path, or takes its content |
 | `analyze_workflow` | Secret theft, script injection, untrusted checkouts, risky actions and missing permissions in a GitHub Actions workflow |
 | `analyze_ci_files` | Credential theft and campaign indicators in up to 10 files that run during CI (package scripts, `setup.py`, `conftest.py`, Makefiles, shell scripts) |
 | `scan_repository` | Vulnerable, outdated and unused dependencies, workflows and CI files of a public GitHub repository |
@@ -101,7 +102,7 @@ The API is free and limited per IP address: 10 units per minute and 100 per day,
 
 ## Privacy
 
-Package names, workflows and files the agent sends are analyzed in memory and not stored. See the [privacy policy](https://custoden.com/privacy).
+Package names, lockfiles, workflows and files the agent sends are analyzed in memory and not stored. `scan_lockfile` only reads files named like a supported lockfile. See the [privacy policy](https://custoden.com/privacy).
 
 ## Development
 

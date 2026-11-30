@@ -71,6 +71,8 @@ export function createClient(options) {
       request(`/v1/packages/${ecosystem}/${encodeURIComponent(name)}${version ? `?version=${encodeURIComponent(version)}` : ''}`),
     /** @param {Array<{ ecosystem: string, name: string, version?: string }>} packages */
     checkPackages: (packages) => request('/v1/packages/check', { method: 'POST', body: { packages } }),
+    /** @param {string} filename @param {string} content */
+    scanLockfile: (filename, content) => request('/v1/packages/lockfile', { method: 'POST', body: { filename, content } }),
     /** @param {string} workflow */
     analyzeWorkflow: (workflow) => request('/v1/github/workflows/analyze', { method: 'POST', body: { workflow } }),
     /** @param {Array<{ path: string, content: string }>} files */

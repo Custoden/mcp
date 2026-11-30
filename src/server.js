@@ -5,6 +5,7 @@ export const VERSION = '0.1.0'
 
 const instructions = `Custoden checks open-source dependencies and CI pipelines for supply chain attacks.
 - Before adding, installing or recommending an npm or PyPI package, call check_package (or check_packages for several). If the verdict is malicious or suspicious, or the package does not exist, do not install it and tell the user.
+- To check all dependencies of a local project, including transitive ones, call scan_lockfile with the path of its lockfile.
 - When writing or reviewing a GitHub Actions workflow, call analyze_workflow.
 - For a quick review of a public GitHub repository, call scan_repository once. It is limited to 2 scans per hour.`
 

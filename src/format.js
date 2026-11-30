@@ -80,6 +80,25 @@ export function batchText(body) {
 }
 
 /** @param {any} report */
+export function lockfileText(report) {
+  const l = report.lockfile
+  const lines = [`Lockfile scan of ${l.filename}: ${l.packages} ${l.packages === 1 ? 'package' : 'packages'}, ${counts(report.summary)}.`]
+  const check = report.checks?.vulnerabilities
+  if (check && check.status !== 'complete') lines.push(`Vulnerability check ${check.status}${check.reason ? `: ${check.reason}` : ''}`)
+  lines.push(
+    ...capped(
+      report.findings.map(
+        (/** @type {any} */ f) => `- [${f.severity}] ${f.rule}: ${f.title}${f.line ? ` (line ${f.line})` : ''}.${f.remediation ? ` Fix: ${f.remediation}` : ''}`,
+      ),
+    ),
+  )
+  if (report.findings.some((/** @type {any} */ f) => f.rule === 'known-malicious')) {
+    lines.push('A known malicious package is in this lockfile. Treat machines and CI runners that installed it as compromised and rotate their credentials.')
+  }
+  return lines.join('\n')
+}
+
+/** @param {any} report */
 export function workflowText(report) {
   const lines = [`Workflow analysis: ${counts(report.summary)}.`]
   lines.push(

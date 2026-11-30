@@ -44,7 +44,7 @@ describe('protocol', () => {
     const list = /** @type {any} */ (await handleMessage(server, { jsonrpc: '2.0', id: 3, method: 'tools/list' }))
     assert.deepEqual(
       list.result.tools.map((/** @type {any} */ t) => t.name),
-      ['check_package', 'check_packages', 'analyze_workflow', 'analyze_ci_files', 'scan_repository', 'scan_recent_runs'],
+      ['check_package', 'check_packages', 'scan_lockfile', 'analyze_workflow', 'analyze_ci_files', 'scan_repository', 'scan_recent_runs'],
     )
     assert.ok(list.result.tools.every((/** @type {any} */ t) => !('run' in t) && t.inputSchema.type === 'object'))
   })
@@ -152,6 +152,32 @@ describe('tools', () => {
     const wf = await callTool(server, 'analyze_workflow', { workflow: 'on: push' })
     assert.match(wf.content[0].text, /1 high/)
     assert.match(wf.content[0].text, /line 7, job a/)
+  })
+
+  it('scans a lockfile from a path or from content', async () => {
+    const { fetch, calls } = fakeFetch({
+      [`${API}/v1/packages/lockfile`]: (_url, init) => [
+        200,
+        {
+          lockfile: { filename: JSON.parse(String(init.body)).filename, ecosystem: 'npm', packages: 2 },
+          summary: { critical: 1, high: 0, medium: 0, low: 0, info: 0, total: 1 },
+          findings: [{ rule: 'known-malicious', severity: 'critical', title: 'evil@1.0.0 is a known malicious package', detail: 'x', line: null }],
+          checks: { vulnerabilities: { status: 'complete' } },
+        },
+      ],
+    })
+    const server = createServer({ baseUrl: API, fetch })
+    const fromPath = await callTool(server, 'scan_lockfile', { path: 'package-lock.json' })
+    assert.equal(JSON.parse(String(calls[0].init.body)).filename, 'package-lock.json')
+    assert.match(fromPath.content[0].text, /2 packages, 1 critical/)
+    assert.match(fromPath.content[0].text, /treat machines and CI runners/i)
+
+    await callTool(server, 'scan_lockfile', { filename: 'app/yarn.lock', content: 'x' })
+    assert.equal(JSON.parse(String(calls[1].init.body)).filename, 'yarn.lock')
+
+    const secret = await callTool(server, 'scan_lockfile', { path: '/etc/passwd' })
+    assert.equal(secret.isError, true)
+    assert.equal(calls.length, 2)
   })
 
   it('parses repository names and URLs', () => {

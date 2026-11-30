@@ -1,5 +1,7 @@
 import { ApiError } from './api.js'
-import { batchText, filesText, notFoundText, packageText, repoScanText, runsText, workflowText } from './format.js'
+import { readFile, stat } from 'node:fs/promises'
+import { basename, resolve } from 'node:path'
+import { batchText, filesText, lockfileText, notFoundText, packageText, repoScanText, runsText, workflowText } from './format.js'
 
 /**
  * @typedef {import('./api.js').Client} Client
@@ -11,6 +13,10 @@ const ECOSYSTEMS = ['npm', 'pypi']
 const MAX_PACKAGES = 10
 const MAX_FILES = 10
 const MAX_BODY_BYTES = 256 * 1024
+const MAX_LOCKFILE_BYTES = 5 * 1024 * 1024
+const LOCKFILES = ['package-lock.json', 'npm-shrinkwrap.json', 'pnpm-lock.yaml', 'yarn.lock', 'poetry.lock', 'uv.lock']
+/** @param {string} name */
+const isLockfile = (name) => LOCKFILES.includes(name) || /^requirements[\w.-]*\.txt$/.test(name)
 const annotations = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: true }
 
 const packageSchema = {
@@ -115,6 +121,41 @@ export function createTools(client) {
           if (list.length > MAX_PACKAGES) throw new Error(`Check at most ${MAX_PACKAGES} packages per call.`)
           const body = await client.checkPackages(list.map((p, i) => parsePackage(p, `packages[${i}]`)))
           return ok(batchText(body), body)
+        }),
+    },
+    {
+      name: 'scan_lockfile',
+      title: 'Scan a lockfile',
+      description: `Check every package in a lockfile, including transitive dependencies, for known malware and known vulnerabilities, and flag packages installed from git. Supports ${LOCKFILES.join(', ')} and requirements.txt. Pass a local path (preferred, the server reads the file) or the filename and content.`,
+      inputSchema: {
+        type: 'object',
+        properties: {
+          path: { type: 'string', description: 'Path to the lockfile on this machine, absolute or relative to the working directory' },
+          filename: { type: 'string', description: 'Lockfile name when passing content, for example "package-lock.json"' },
+          content: { type: 'string', description: 'Full lockfile contents, when not passing path' },
+        },
+      },
+      annotations,
+      run: (args) =>
+        call(async () => {
+          let filename
+          let content
+          if (typeof args?.path === 'string' && args.path.trim()) {
+            const path = resolve(args.path.trim())
+            filename = basename(path)
+            if (!isLockfile(filename)) throw new Error(`${filename} is not a supported lockfile. Use one of: ${LOCKFILES.join(', ')}, requirements.txt.`)
+            if ((await stat(path)).size > MAX_LOCKFILE_BYTES) throw new Error('The lockfile must be under 5 MB.')
+            content = await readFile(path, 'utf8')
+          } else if (typeof args?.filename === 'string' && typeof args?.content === 'string') {
+            filename = basename(args.filename.trim())
+            content = args.content
+            if (!isLockfile(filename)) throw new Error(`${filename} is not a supported lockfile. Use one of: ${LOCKFILES.join(', ')}, requirements.txt.`)
+            if (Buffer.byteLength(content) > MAX_LOCKFILE_BYTES) throw new Error('The lockfile must be under 5 MB.')
+          } else {
+            throw new Error('Pass path, or filename and content.')
+          }
+          const report = await client.scanLockfile(filename, content)
+          return ok(lockfileText(report), report)
         }),
     },
     {
