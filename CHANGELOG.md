@@ -2,6 +2,12 @@
 
 All notable changes to the Custoden MCP server. Versions follow [Semantic Versioning](https://semver.org).
 
+## [0.2.0] - 2026-11-30
+
+### Added
+
+- `scan_lockfile` checks every package in a lockfile, including transitive dependencies, for known malware and vulnerabilities. It reads the lockfile from a local path, so the agent does not have to paste it.
+
 ## [0.1.0] - 2026-11-30
 
 ### Added
