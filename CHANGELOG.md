@@ -2,6 +2,12 @@
 
 All notable changes to the Custoden MCP server. Versions follow [Semantic Versioning](https://semver.org).
 
+## [0.2.1] - 2026-11-30
+
+### Fixed
+
+- The server instructions now tell agents when to use `analyze_ci_files` and `scan_recent_runs`.
+
 ## [0.2.0] - 2026-11-30
 
 ### Added
