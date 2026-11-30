@@ -1,0 +1,19 @@
+import { createClient } from './api.js'
+import { createTools } from './tools.js'
+
+export const VERSION = '0.1.0'
+
+const instructions = `Custoden checks open-source dependencies and CI pipelines for supply chain attacks.
+- Before adding, installing or recommending an npm or PyPI package, call check_package (or check_packages for several). If the verdict is malicious or suspicious, or the package does not exist, do not install it and tell the user.
+- When writing or reviewing a GitHub Actions workflow, call analyze_workflow.
+- For a quick review of a public GitHub repository, call scan_repository once. It is limited to 2 scans per hour.`
+
+/** @param {{ baseUrl?: string, fetch?: typeof fetch }} [options] */
+export function createServer(options = {}) {
+  const client = createClient({
+    baseUrl: options.baseUrl ?? process.env.CUSTODEN_API_URL,
+    userAgent: `custoden-mcp/${VERSION}`,
+    fetch: options.fetch,
+  })
+  return { name: 'custoden', title: 'Custoden', version: VERSION, instructions, tools: createTools(client) }
+}

@@ -1,0 +1,47 @@
+{
+  "name": "@custoden/mcp",
+  "version": "0.1.0",
+  "description": "MCP server that lets AI coding agents check npm and PyPI packages, GitHub Actions workflows and repositories with the Custoden API",
+  "license": "MIT",
+  "type": "module",
+  "author": "Custoden",
+  "homepage": "https://docs.custoden.com/guides/mcp-server",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Custoden/mcp.git"
+  },
+  "bugs": "https://github.com/Custoden/mcp/issues",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "security",
+    "supply-chain",
+    "npm",
+    "pypi",
+    "github-actions",
+    "malware",
+    "slopsquatting"
+  ],
+  "bin": {
+    "custoden-mcp": "src/index.js"
+  },
+  "files": [
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "typecheck": "tsc",
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.2",
+    "typescript": "^7.0.2"
+  }
+}

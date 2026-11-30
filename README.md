@@ -1,0 +1,116 @@
+# Custoden MCP server
+
+Lets AI coding agents check dependencies and CI pipelines before they use them. The agent checks an npm or PyPI package before installing it, reviews GitHub Actions workflows as it writes them, and can scan a public repository on request.
+
+AI assistants sometimes suggest packages that do not exist, and attackers register those names (slopsquatting). With this server the agent finds out before it runs `npm install`.
+
+It calls the free [Custoden API](https://docs.custoden.com). No account or API key, and no runtime dependencies.
+
+[![Add to Cursor](https://cursor.com/deeplink/mcp-install-dark.svg)](https://cursor.com/en/install-mcp?name=custoden&config=eyJjb21tYW5kIjoibnB4IiwiYXJncyI6WyIteSIsIkBjdXN0b2Rlbi9tY3AiXX0=)
+
+## Tools
+
+| Tool | What it does |
+|---|---|
+| `check_package` | Malware, install-time code, typosquatting, new or unpopular releases and known vulnerabilities for one npm or PyPI package |
+| `check_packages` | The same for up to 10 packages |
+| `analyze_workflow` | Secret theft, script injection, untrusted checkouts, risky actions and missing permissions in a GitHub Actions workflow |
+| `analyze_ci_files` | Credential theft and campaign indicators in up to 10 files that run during CI (package scripts, `setup.py`, `conftest.py`, Makefiles, shell scripts) |
+| `scan_repository` | Vulnerable, outdated and unused dependencies, workflows and CI files of a public GitHub repository |
+| `scan_recent_runs` | Workflows that actually ran in a public repository, including ones removed or force-pushed away afterwards |
+
+All tools are read-only.
+
+## Install
+
+Requires Node.js 20 or later.
+
+### Cursor
+
+Click **Add to Cursor** above, or add this to `~/.cursor/mcp.json` (or `.cursor/mcp.json` in a project):
+
+```json
+{
+  "mcpServers": {
+    "custoden": {
+      "command": "npx",
+      "args": ["-y", "@custoden/mcp"]
+    }
+  }
+}
+```
+
+### Claude Code
+
+```bash
+claude mcp add custoden -- npx -y @custoden/mcp
+```
+
+### Claude Desktop
+
+Add the same `mcpServers` entry as for Cursor to `claude_desktop_config.json` (Settings, Developer, Edit Config).
+
+### VS Code
+
+Add this to `.vscode/mcp.json`:
+
+```json
+{
+  "servers": {
+    "custoden": {
+      "command": "npx",
+      "args": ["-y", "@custoden/mcp"]
+    }
+  }
+}
+```
+
+### Other clients
+
+Any client that supports stdio servers can run `npx -y @custoden/mcp`.
+
+## Example
+
+Ask your agent to add a dependency, and it checks it first:
+
+```
+npm expres@0.0.5: verdict review, risk medium. Review the findings before installing.
+Findings:
+- [medium] Name resembles popular package "express". "expres" differs from the widely used "express" by one or two characters. Confirm you meant this package.
+```
+
+```
+PyPI package "reqeusts-ai" does not exist. If an AI assistant suggested this name, do not install it: unregistered names can be claimed by attackers (slopsquatting).
+```
+
+To make checking automatic, add a line to your agent rules, for example in `AGENTS.md`:
+
+```
+Before adding or installing an npm or PyPI package, check it with the custoden check_package tool.
+```
+
+## Rate limits
+
+The API is free and limited per IP address: 10 units per minute and 100 per day, and 2 repository scans per hour. See [Rate limits](https://docs.custoden.com/getting-started/rate-limits). When a limit is hit, the tool returns the error with the number of seconds to wait.
+
+## Configuration
+
+| Variable | Default | Purpose |
+|---|---|---|
+| `CUSTODEN_API_URL` | `https://api.custoden.com` | API base URL |
+
+## Privacy
+
+Package names, workflows and files the agent sends are analyzed in memory and not stored. See the [privacy policy](https://custoden.com/privacy).
+
+## Development
+
+```bash
+npm ci
+npm run typecheck
+npm test
+```
+
+## License
+
+[MIT](LICENSE)
