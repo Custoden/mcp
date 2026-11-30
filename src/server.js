@@ -7,6 +7,8 @@ const instructions = `Custoden checks open-source dependencies and CI pipelines 
 - Before adding, installing or recommending an npm or PyPI package, call check_package (or check_packages for several). If the verdict is malicious or suspicious, or the package does not exist, do not install it and tell the user.
 - To check all dependencies of a local project, including transitive ones, call scan_lockfile with the path of its lockfile.
 - When writing or reviewing a GitHub Actions workflow, call analyze_workflow.
+- When writing or reviewing files that run during CI or install (package.json scripts, setup.py, conftest.py, Makefiles, shell scripts), call analyze_ci_files.
+- To see which workflows actually ran in a public repository, including ones later removed, call scan_recent_runs.
 - For a quick review of a public GitHub repository, call scan_repository once. It is limited to 2 scans per hour.`
 
 /** @param {{ baseUrl?: string, fetch?: typeof fetch }} [options] */
