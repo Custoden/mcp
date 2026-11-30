@@ -217,7 +217,7 @@ export function createTools(client) {
       name: 'scan_repository',
       title: 'Scan a GitHub repository',
       description:
-        'Quick security scan of a public GitHub repository: known malicious, vulnerable, outdated and unused dependencies, workflows and CI files. Limited to 2 scans per hour per IP address, so use it once per repository rather than repeatedly.',
+        'Quick security scan of a public GitHub repository: known malicious, vulnerable, outdated and unused dependencies, workflows and CI files. Limited to 4 scans per hour per IP address, so use it once per repository rather than repeatedly.',
       inputSchema: { type: 'object', properties: { repository: repositoryProperty }, required: ['repository'] },
       annotations,
       run: (args) =>

@@ -92,7 +92,7 @@ Before adding or installing an npm or PyPI package, check it with the custoden c
 
 ## Rate limits
 
-The API is free and limited per IP address: 10 units per minute and 100 per day, and 2 repository scans per hour. See [Rate limits](https://docs.custoden.com/getting-started/rate-limits). When a limit is hit, the tool returns the error with the number of seconds to wait.
+The API is free and limited per IP address: 20 units per minute and 300 per day, and 4 repository scans per hour. See [Rate limits](https://docs.custoden.com/getting-started/rate-limits). When a limit is hit, the tool returns the error with the number of seconds to wait.
 
 ## Configuration
 
