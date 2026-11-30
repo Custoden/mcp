@@ -2,6 +2,12 @@
 
 All notable changes to the Custoden MCP server. Versions follow [Semantic Versioning](https://semver.org).
 
+## [0.2.2] - 2026-11-30
+
+### Changed
+
+- Tool descriptions and the README reflect the higher free limits: 4 repository scans per hour (was 2), 20 units per minute and 300 per day.
+
 ## [0.2.1] - 2026-11-30
 
 ### Fixed
