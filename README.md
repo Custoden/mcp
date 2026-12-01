@@ -6,7 +6,7 @@ AI assistants sometimes suggest packages that do not exist, and attackers regist
 
 It calls the free [Custoden API](https://docs.custoden.com). No account or API key, and no runtime dependencies. Published on npm as [`@custoden/mcp`](https://www.npmjs.com/package/@custoden/mcp).
 
-[![Add to Cursor](https://cursor.com/deeplink/mcp-install-dark.svg)](https://cursor.com/en/install-mcp?name=custoden&config=eyJjb21tYW5kIjoibnB4IiwiYXJncyI6WyIteSIsIkBjdXN0b2Rlbi9tY3AiXX0=)
+[![Add to Cursor](https://cursor.com/deeplink/mcp-install-dark.svg)](https://cursor.com/en/install-mcp?name=custoden&config=eyJjb21tYW5kIjoibnB4IiwiYXJncyI6WyIteSIsIkBjdXN0b2Rlbi9tY3AiXX0=) [![Custoden/mcp MCP server](https://glama.ai/mcp/servers/Custoden/mcp/badges/score.svg)](https://glama.ai/mcp/servers/Custoden/mcp)
 
 ## Tools
 
