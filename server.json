@@ -1,0 +1,22 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.Custoden/mcp",
+  "title": "Custoden",
+  "description": "Lets AI coding agents check npm and PyPI packages, lockfiles and GitHub workflows for malware",
+  "repository": {
+    "url": "https://github.com/Custoden/mcp",
+    "source": "github"
+  },
+  "websiteUrl": "https://docs.custoden.com/guides/mcp-server",
+  "version": "0.2.2",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "@custoden/mcp",
+      "version": "0.2.2",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

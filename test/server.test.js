@@ -74,6 +74,14 @@ describe('protocol', () => {
   it('keeps the version in sync with package.json', () => {
     assert.equal(JSON.parse(readFileSync('package.json', 'utf8')).version, VERSION)
   })
+
+  it('keeps the MCP Registry entry in sync with package.json', () => {
+    const pkg = JSON.parse(readFileSync('package.json', 'utf8'))
+    const entry = JSON.parse(readFileSync('server.json', 'utf8'))
+    assert.equal(entry.name, pkg.mcpName)
+    assert.equal(entry.version, pkg.version)
+    assert.deepEqual(entry.packages.map((p) => [p.identifier, p.version]), [[pkg.name, pkg.version]])
+  })
 })
 
 describe('tools', () => {
