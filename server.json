@@ -8,12 +8,12 @@
     "source": "github"
   },
   "websiteUrl": "https://docs.custoden.com/guides/mcp-server",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "packages": [
     {
       "registryType": "npm",
       "identifier": "@custoden/mcp",
-      "version": "0.2.2",
+      "version": "0.2.3",
       "transport": {
         "type": "stdio"
       }

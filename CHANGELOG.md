@@ -2,6 +2,12 @@
 
 All notable changes to the Custoden MCP server. Versions follow [Semantic Versioning](https://semver.org).
 
+## [0.2.3] - 2026-12-01
+
+### Added
+
+- Listed in the official MCP Registry as `io.github.Custoden/mcp`.
+
 ## [0.2.2] - 2026-11-30
 
 ### Changed

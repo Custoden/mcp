@@ -1,7 +1,7 @@
 import { createClient } from './api.js'
 import { createTools } from './tools.js'
 
-export const VERSION = '0.2.2'
+export const VERSION = '0.2.3'
 
 const instructions = `Custoden checks open-source dependencies and CI pipelines for supply chain attacks.
 - Before adding, installing or recommending an npm or PyPI package, call check_package (or check_packages for several). If the verdict is malicious or suspicious, or the package does not exist, do not install it and tell the user.
