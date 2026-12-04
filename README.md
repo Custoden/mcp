@@ -92,17 +92,26 @@ Before adding or installing an npm or PyPI package, check it with the custoden c
 
 ## Rate limits
 
-The API is free and limited per IP address: 20 units per minute and 300 per day, and 4 repository scans per hour. See [Rate limits](https://docs.custoden.com/getting-started/rate-limits). When a limit is hit, the tool returns the error with the number of seconds to wait.
+The API is free. Without an account it is limited per IP address: 30 units per minute and 500 per day, and 6 repository scans per hour. See [Rate limits](https://docs.custoden.com/getting-started/rate-limits). When a limit is hit, the tool returns the error with the number of seconds to wait.
+
+To remove the limits, connect a free account once:
+
+```bash
+npx custoden login
+```
+
+This opens custoden.com, where you sign in with an email code and approve the connection. The MCP server picks up the saved sign-in automatically, without a restart or any configuration, and it does not expire. Your [dashboard](https://custoden.com/dashboard) shows what your agents scanned. Where you cannot run the CLI, create an API key on the dashboard and set it as `CUSTODEN_API_KEY` in the server's `env`.
 
 ## Configuration
 
 | Variable | Default | Purpose |
 |---|---|---|
+| `CUSTODEN_API_KEY` | none | API key from the [dashboard](https://custoden.com/dashboard). Optional: without it, the server uses the `npx custoden login` sign-in if there is one |
 | `CUSTODEN_API_URL` | `https://api.custoden.com` | API base URL |
 
 ## Privacy
 
-Package names, lockfiles, workflows and files the agent sends are analyzed in memory and not stored. `scan_lockfile` only reads files named like a supported lockfile. See the [privacy policy](https://custoden.com/privacy).
+Package names, lockfiles, workflows and files the agent sends are analyzed in memory and not stored. When you are signed in, your account keeps daily counts of how much was scanned, not what. `scan_lockfile` only reads files named like a supported lockfile. See the [privacy policy](https://custoden.com/privacy).
 
 ## Development
 

@@ -64,7 +64,10 @@ export function parseRepository(value) {
 /** @param {unknown} err */
 function apiMessage(err) {
   if (!(err instanceof ApiError)) return err
-  if (err.code === 'rate_limited') return new Error(`${err.message} The Custoden API is free and rate limited per IP address.`)
+  if (err.code === 'rate_limited') {
+    return new Error(`${err.message} Without an account, the Custoden API is rate limited per IP address. Running "npx custoden login" once connects a free account and removes rate limits.`)
+  }
+  if (err.code === 'invalid_api_key') return new Error(`${err.message} Run "npx custoden login" again or update CUSTODEN_API_KEY.`)
   return new Error(err.message)
 }
 
@@ -217,7 +220,7 @@ export function createTools(client) {
       name: 'scan_repository',
       title: 'Scan a GitHub repository',
       description:
-        'Quick security scan of a public GitHub repository: known malicious, vulnerable, outdated and unused dependencies, workflows and CI files. Limited to 4 scans per hour per IP address, so use it once per repository rather than repeatedly.',
+        'Quick security scan of a public GitHub repository: known malicious, vulnerable, outdated and unused dependencies, workflows and CI files. It is rate limited, so use it once per repository rather than repeatedly.',
       inputSchema: { type: 'object', properties: { repository: repositoryProperty }, required: ['repository'] },
       annotations,
       run: (args) =>

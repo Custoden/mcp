@@ -16,7 +16,16 @@
       "version": "0.2.3",
       "transport": {
         "type": "stdio"
-      }
+      },
+      "environmentVariables": [
+        {
+          "name": "CUSTODEN_API_KEY",
+          "description": "Optional API key from custoden.com/dashboard. Removes rate limits. Not needed after running npx custoden login.",
+          "isRequired": false,
+          "isSecret": true,
+          "format": "string"
+        }
+      ]
     }
   ]
 }

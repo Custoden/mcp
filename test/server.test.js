@@ -195,3 +195,27 @@ describe('tools', () => {
     assert.throws(() => parseRepository('acme'))
   })
 })
+
+describe('accounts', () => {
+  it('sends CUSTODEN_API_KEY or the CLI sign-in for the same API only', async () => {
+    const { mkdtempSync, writeFileSync } = await import('node:fs')
+    const { tmpdir } = await import('node:os')
+    const { join } = await import('node:path')
+    const ok = () => /** @type {[number, unknown]} */ ([200, { ecosystem: 'npm', name: 'x', version: '1.0.0', verdict: 'ok', risk: 'none', findings: [], vulnerabilities: [] }])
+    const auth = (/** @type {any} */ calls) => /** @type {any} */ (calls.at(-1).init.headers).authorization ?? null
+
+    const env = fakeFetch({ [`${API}/v1/packages/`]: ok })
+    await callTool(createServer({ baseUrl: API, fetch: env.fetch, env: { CUSTODEN_API_KEY: 'cst_env' } }), 'check_package', { ecosystem: 'npm', name: 'x' })
+    assert.equal(auth(env.calls), 'Bearer cst_env')
+
+    const dir = mkdtempSync(join(tmpdir(), 'custoden-mcp-'))
+    writeFileSync(join(dir, 'credentials.json'), JSON.stringify({ token: 'cst_saved', email: 'me@example.com', api: API }))
+    const saved = fakeFetch({ [`${API}/v1/packages/`]: ok })
+    await callTool(createServer({ baseUrl: API, fetch: saved.fetch, env: { CUSTODEN_CONFIG_DIR: dir } }), 'check_package', { ecosystem: 'npm', name: 'x' })
+    assert.equal(auth(saved.calls), 'Bearer cst_saved')
+
+    const other = fakeFetch({ 'https://other.test/v1/packages/': ok })
+    await callTool(createServer({ baseUrl: 'https://other.test', fetch: other.fetch, env: { CUSTODEN_CONFIG_DIR: dir } }), 'check_package', { ecosystem: 'npm', name: 'x' })
+    assert.equal(auth(other.calls), null)
+  })
+})

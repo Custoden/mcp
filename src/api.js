@@ -21,6 +21,7 @@ export class ApiError extends Error {
  * @property {string} userAgent
  * @property {typeof fetch} [fetch]
  * @property {number} [timeoutMs]
+ * @property {(baseUrl: string) => Promise<string | undefined>} [token] Account key for each request. Signed-in requests have no rate limits.
  */
 
 /** @param {ClientOptions} options */
@@ -35,6 +36,7 @@ export function createClient(options) {
    * @returns {Promise<any>}
    */
   async function request(path, init = {}) {
+    const token = await options.token?.(baseUrl)
     let res
     try {
       res = await doFetch(`${baseUrl}${path}`, {
@@ -42,6 +44,7 @@ export function createClient(options) {
         headers: {
           accept: 'application/json',
           'user-agent': options.userAgent,
+          ...(token ? { authorization: `Bearer ${token}` } : {}),
           ...(init.body === undefined ? {} : { 'content-type': 'application/json' }),
         },
         body: init.body === undefined ? undefined : JSON.stringify(init.body),
