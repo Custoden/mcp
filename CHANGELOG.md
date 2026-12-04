@@ -2,6 +2,17 @@
 
 All notable changes to the Custoden MCP server. Versions follow [Semantic Versioning](https://semver.org).
 
+## [0.3.0] - 2026-12-04
+
+### Added
+
+- Uses your free Custoden account when you have run `npx custoden login`, or when `CUSTODEN_API_KEY` is set. Signed-in requests have no rate limits. The sign-in is picked up without restarting the server.
+
+### Changed
+
+- Rate limit errors tell the agent that `npx custoden login` removes the limits.
+- Higher limits without an account: 30 units per minute, 500 per day and 6 repository scans per hour.
+
 ## [0.2.3] - 2026-12-01
 
 ### Added

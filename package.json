@@ -1,6 +1,6 @@
 {
   "name": "@custoden/mcp",
-  "version": "0.2.3",
+  "version": "0.3.0",
   "mcpName": "io.github.Custoden/mcp",
   "description": "MCP server that lets AI coding agents check npm and PyPI packages, GitHub Actions workflows and repositories with the Custoden API",
   "license": "MIT",
